@@ -1,32 +1,21 @@
-﻿using System;
 class Program
 {
     static void Main()
     {
-        Console.Write("Enter a number: ");
-        string input = Console.ReadLine()!;
-        // TryParse()
-        if (int.TryParse(input, out int number))
-        {
-            Console.WriteLine("Valid integer entered.");
+        float hra, tax;
+        UtilityDemo.SalaryDetails("Ankita", 50000, out hra, out tax);
+        Console.WriteLine("HRA: {0}", hra);
+        Console.WriteLine("Tax: {0}", tax);
+        Console.WriteLine();
 
-            // IN parameter 
-            UtilityDemo.ShowSquare(number);
+        UtilityDemo.TryParseDemo("123");
+        UtilityDemo.TryParseDemo("abc");
+        Console.WriteLine();
+        
+        UtilityDemo.TotalMarks(80, 75, 90);
+        UtilityDemo.TotalMarks(60, 70, 80, 90);
+        UtilityDemo.TotalMarks(85, 95);
 
-            // OUT parameter 
-            UtilityDemo.GetSumAndAverage(20, 30, out int sum, out double average);
-            Console.WriteLine($"Sum: {sum}, Average: {average}");
-
-            // PARAMS array 
-            int total = UtilityDemo.AddNumbers(10, 20, 30, 40);
-            Console.WriteLine($"Total using params array: {total}");
-
-            // WriteLine() also uses params array
-            Console.WriteLine("Console.WriteLine example: {0} {1} {2}", "Hello", "C#", "World");
-        }
-        else
-        {
-            Console.WriteLine("Invalid input. Please enter a valid number.");
-        }
+        Console.WriteLine("Name: {0}, Age: {1}", "Ankita", 21);
     }
 }
