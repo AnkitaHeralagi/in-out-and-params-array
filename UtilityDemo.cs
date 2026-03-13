@@ -1,27 +1,31 @@
-﻿using System;
+using System;
 class UtilityDemo
 {
-    // IN parameter
-    public static void ShowSquare(in int number)
+    public static void SalaryDetails(in string name, float salary, out float hra, out float tax)
     {
-        int result = number * number;
-        Console.WriteLine($"Square of {number} is {result}");
+        hra = salary * 0.10f;
+        tax = salary * 0.05f;
+        Console.WriteLine("Employee Name: " + name);
     }
-    //OUT parameter
-    public static void GetSumAndAverage(int a, int b, out int sum, out double avg)
+    public static void TryParseDemo(string input)
     {
-        sum = a + b;
-        avg = sum / 2.0;
+        int number;
+        if (int.TryParse(input, out number))
+        {
+            Console.WriteLine("Conversion successful: " + number);
+        }
+        else
+        {
+            Console.WriteLine("Invalid number");
+        }
     }
-    // PARAMS array
-    public static int AddNumbers(params int[] values)
+    public static void TotalMarks(params int[] marks)
     {
         int total = 0;
-
-        foreach (int v in values)
+        foreach (int m in marks)
         {
-            total += v;
+            total += m;
         }
-        return total;
+        Console.WriteLine("Total Marks = " + total);
     }
 }
